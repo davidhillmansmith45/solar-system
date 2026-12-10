@@ -1,6 +1,6 @@
 {
   "appId": "com.davidsmith.solarsystem",
-  "appName": "Solar System",
+  "appName": "Solar System Explorer",
   "webDir": "dist",
   "server": {
     "androidScheme": "https"

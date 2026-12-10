@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
 import { SolarSystem } from './SolarSystem'
+import { LabelOcclusion } from './LabelOcclusion'
 import { observatory } from '../../store/useObservatory'
 
 function SimClock() {
@@ -25,6 +26,7 @@ export function SceneCanvas() {
         <SimClock />
         <SolarSystem />
       </Canvas>
+      <LabelOcclusion />
     </div>
   )
 }
