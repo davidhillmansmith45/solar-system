@@ -15,6 +15,7 @@ export function FirstRunTip() {
   return (
     <button
       type="button"
+      data-ui-panel=""
       onClick={() => observatory.dismissTip()}
       className="animate-tip absolute left-1/2 top-[28%] z-40 -translate-x-1/2 rounded-full border border-white/15 bg-black/55 px-5 py-3 text-[13px] font-medium tracking-wide text-white/90 shadow-lg backdrop-blur-md"
     >

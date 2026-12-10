@@ -13,7 +13,7 @@ export function WorldChips() {
   }, [selectedId])
 
   return (
-    <div className="safe-x">
+    <div data-ui-panel="" className="safe-x">
       <div ref={scroller} className="chip-scroll no-scrollbar -mx-1 px-1 py-1">
         {PRIMARY_IDS.map((id) => {
           const body = BODY_BY_ID[id]

@@ -6,7 +6,7 @@ export function Header() {
   return (
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 safe-top safe-x">
       <div className="flex items-start justify-between gap-3">
-        <div className="pointer-events-auto glass min-w-0 rounded-2xl px-3.5 py-2.5">
+        <div data-ui-panel="" className="pointer-events-auto glass min-w-0 rounded-2xl px-3.5 py-2.5">
           <h1 className="font-display title-accent whitespace-nowrap text-[clamp(1.25rem,7.2vw,1.75rem)] leading-[0.95] text-white">
             Solar System Explorer
           </h1>
@@ -15,7 +15,7 @@ export function Header() {
           </p>
         </div>
 
-        <div className="pointer-events-auto flex gap-2">
+        <div data-ui-panel="" className="pointer-events-auto flex gap-2">
           <button
             type="button"
             aria-label="Guided tour"

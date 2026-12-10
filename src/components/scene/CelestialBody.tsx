@@ -285,10 +285,13 @@ export function CelestialBody({
         <Html
           center
           distanceFactor={52}
+          // Keep labels in a low stacking band so the UI overlays (z-30+) always sit above them
+          zIndexRange={[10, 0]}
           style={{ pointerEvents: 'none', userSelect: 'none' }}
           position={[0, -scale * 1.4, 0]}
         >
           <div
+            data-scene-label=""
             className="whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.06em] text-white"
             style={{ fontFamily: 'var(--font-display)', textShadow: '0 1px 4px rgba(0,0,0,0.9)' }}
           >

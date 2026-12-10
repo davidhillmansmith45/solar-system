@@ -12,6 +12,7 @@ export function BottomSheet() {
 
   return (
     <div
+      data-ui-panel=""
       className={`glass safe-x overflow-hidden rounded-t-3xl border-b-0 transition-[max-height] duration-300 ease-out ${
         peek ? 'max-h-[7.5rem]' : 'max-h-[52vh]'
       }`}
