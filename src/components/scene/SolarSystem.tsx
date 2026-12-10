@@ -38,7 +38,7 @@ export function SolarSystem() {
         simTimeMs={s.simTimeMs}
         compact={s.compact}
         showOrbit={false}
-        showLabel={s.showLabels}
+        showLabel={s.showLabels && s.entered}
         selected={s.selectedId === 'sun'}
         onSelect={onSelect}
         registerPos={registerPos}
@@ -52,7 +52,7 @@ export function SolarSystem() {
               simTimeMs={s.simTimeMs}
               compact={s.compact}
               showOrbit={false}
-              showLabel={s.showLabels}
+              showLabel={s.showLabels && s.entered}
               selected={s.selectedId === planet.id}
               onSelect={onSelect}
               registerPos={registerPos}
@@ -66,7 +66,7 @@ export function SolarSystem() {
                       simTimeMs={s.simTimeMs}
                       compact={s.compact}
                       showOrbit={false}
-                      showLabel={s.showLabels}
+                      showLabel={s.showLabels && s.entered}
                       selected={s.selectedId === moon.id}
                       onSelect={onSelect}
                       registerPos={registerPos}

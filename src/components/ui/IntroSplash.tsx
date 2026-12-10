@@ -23,8 +23,9 @@ export function IntroSplash() {
         <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">
           Observatory model
         </p>
-        <h1 className="font-display title-accent text-[4.5rem] leading-[0.9] text-white sm:text-7xl">
-          Solar System
+        <h1 className="font-display leading-[0.9] text-white">
+          <span className="block whitespace-nowrap text-[clamp(3.25rem,19vw,5.5rem)]">Solar System</span>
+          <span className="title-accent block whitespace-nowrap text-[clamp(3.25rem,19vw,5.5rem)]">Explorer</span>
         </h1>
         <p className="mt-5 text-[15px] leading-relaxed text-white/55">
           Eight planets, a comet, and the moons that keep them company — turning in time.
