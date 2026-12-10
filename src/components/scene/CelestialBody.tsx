@@ -6,6 +6,7 @@ import * as THREE from 'three'
 import type { BodyDef } from '../../data/bodies'
 import { orbitRadius } from '../../data/bodies'
 import { orbitalPosition, rotationAngle } from '../../lib/orbit'
+import { scenePositionFromEphemeris, realOrbitPathAU, type Vec3 } from '../../lib/ephemeris'
 import { OrbitRing } from './OrbitRing'
 import {
   VISUALS,
@@ -52,6 +53,7 @@ export function CelestialBody({
   const group = useRef<THREE.Group>(null)
   const mesh = useRef<THREE.Mesh>(null)
   const worldPos = useRef(new THREE.Vector3())
+  const scratch = useRef<Vec3>([0, 0, 0])
 
   const a = body.parent ? orbitRadius(body, compact) : 0
   const scale = bodyScale(body, compact)
@@ -185,15 +187,20 @@ export function CelestialBody({
   useFrame(() => {
     if (!group.current) return
     if (body.parent && a > 0) {
-      const [x, y, z] = orbitalPosition(
-        simTimeMs,
-        a,
-        body.period,
-        body.eccentricity,
-        body.phase ?? 0,
-        body.inclination ?? 0,
-      )
-      group.current.position.set(x, y, z)
+      // Real ephemeris direction/distance (scaled to this view); simple model for the minor moons
+      if (scenePositionFromEphemeris(body, simTimeMs, a, scratch.current)) {
+        group.current.position.set(scratch.current[0], scratch.current[1], scratch.current[2])
+      } else {
+        const [x, y, z] = orbitalPosition(
+          simTimeMs,
+          a,
+          body.period,
+          body.eccentricity,
+          body.phase ?? 0,
+          body.inclination ?? 0,
+        )
+        group.current.position.set(x, y, z)
+      }
     } else {
       group.current.position.set(0, 0, 0)
     }
@@ -314,14 +321,25 @@ export function BodyOrbitRing({
   compact: boolean
   visible: boolean
 }) {
+  const a = body.parent ? orbitRadius(body, compact) : 0
+  // Real orbit path (AU, scene axes), scaled to this view's radius so it passes through the planet
+  const points = useMemo(() => {
+    if (!visible || a <= 0) return undefined
+    const path = realOrbitPathAU(body)
+    if (!path) return undefined
+    const k = a / body.au
+    return path.map(([x, y, z]) => new THREE.Vector3(x * k, y * k, z * k))
+  }, [body, a, visible])
+
   if (!visible || !body.parent) return null
-  const a = orbitRadius(body, compact)
   if (a <= 0) return null
   return (
     <OrbitRing
       semiMajor={a}
-      eccentricity={body.eccentricity}
-      inclination={body.inclination ?? 0}
+      // The Moon's drawn ring is a circle in the ecliptic; its real position wobbles slightly around it
+      eccentricity={body.id === 'moon' ? 0 : body.eccentricity}
+      inclination={body.id === 'moon' ? 0 : body.inclination ?? 0}
+      points={points}
       opacity={body.kind === 'moon' ? 0.14 : 0.22}
     />
   )

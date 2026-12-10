@@ -129,3 +129,24 @@ body,
 .animate-tip {
   animation: tip-pulse 2.4s ease-in-out infinite;
 }
+
+/* LIVE mode indicator: orange #ff5a1f dot with a soft pulsing glow */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background: var(--color-accent);
+  box-shadow: 0 0 6px rgba(255, 90, 31, 0.9), 0 0 12px rgba(255, 90, 31, 0.5);
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+.live-dot-off {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: none;
+  animation: none;
+}
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
