@@ -34,7 +34,7 @@ export function WorldChips() {
                 className="h-2.5 w-2.5 rounded-full"
                 style={{ background: body.swatch, boxShadow: `0 0 8px ${body.swatch}88` }}
               />
-              <span>{body.name}</span>
+              <span className="font-display text-[16px] leading-none tracking-[0.04em]">{body.name}</span>
               <span className="text-[10px] font-medium uppercase tracking-wider text-white/35">
                 {KIND_LABEL[body.kind]}
               </span>

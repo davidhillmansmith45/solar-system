@@ -41,7 +41,7 @@ export function BottomSheet() {
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
           {KIND_LABEL[body.kind]}
         </p>
-        <h2 className="font-display pr-10 text-[1.85rem] font-medium leading-tight text-white">
+        <h2 className="font-display pr-10 text-[2.25rem] leading-[0.95] text-white">
           {body.name}
         </h2>
         <p className="mt-0.5 text-[12px] text-white/45">

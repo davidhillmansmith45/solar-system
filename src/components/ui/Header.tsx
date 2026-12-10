@@ -7,7 +7,7 @@ export function Header() {
     <header className="pointer-events-none absolute inset-x-0 top-0 z-30 safe-top safe-x">
       <div className="flex items-start justify-between gap-3">
         <div className="pointer-events-auto glass rounded-2xl px-3.5 py-2.5">
-          <h1 className="font-display text-[1.35rem] font-medium leading-none tracking-tight text-white">
+          <h1 className="font-display title-accent text-[1.75rem] leading-[0.95] text-white">
             Solar System
           </h1>
           <p className="mt-1 text-[11px] font-medium tracking-wide text-white/50">

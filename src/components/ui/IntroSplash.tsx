@@ -23,7 +23,7 @@ export function IntroSplash() {
         <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">
           Observatory model
         </p>
-        <h1 className="font-display text-[3.25rem] font-medium leading-none tracking-tight text-white sm:text-6xl">
+        <h1 className="font-display title-accent text-[4.5rem] leading-[0.9] text-white sm:text-7xl">
           Solar System
         </h1>
         <p className="mt-5 text-[15px] leading-relaxed text-white/55">

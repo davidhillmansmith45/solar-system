@@ -15,7 +15,7 @@ export function TourBanner() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/40">
             Guided tour · {tourIndex + 1}/{TOUR_STOPS.length}
           </p>
-          <p className="truncate font-display text-lg text-white">{name}</p>
+          <p className="truncate font-display text-2xl leading-none text-white">{name}</p>
         </div>
         <button
           type="button"

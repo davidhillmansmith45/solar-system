@@ -289,8 +289,8 @@ export function CelestialBody({
           position={[0, -scale * 1.4, 0]}
         >
           <div
-            className="whitespace-nowrap text-[11px] font-medium tracking-wide text-white/80"
-            style={{ fontFamily: 'Outfit, sans-serif', textShadow: '0 1px 4px rgba(0,0,0,0.9)' }}
+            className="whitespace-nowrap text-[15px] uppercase leading-none tracking-[0.06em] text-white"
+            style={{ fontFamily: 'var(--font-display)', textShadow: '0 1px 4px rgba(0,0,0,0.9)' }}
           >
             {body.name}
           </div>
