@@ -76,8 +76,10 @@ interface State {
   sheetExpanded: boolean
   paused: boolean
   timeScale: TimeScaleId
-  /** Simulation Julian-ish date (ms since epoch) — always starts at today */
+  /** Simulation date (ms since epoch). In live mode this is the device's current real date/time. */
   simTimeMs: number
+  /** Live mode: simulated date follows the real clock at 1 sec per sec, so positions match the sky right now */
+  live: boolean
   showOrbits: boolean
   showLabels: boolean
   showMoons: boolean
@@ -98,7 +100,9 @@ let state: State = {
   sheetExpanded: false,
   paused: false,
   timeScale: '1month',
-  simTimeMs: todayDate().getTime(),
+  // App opens LIVE: the real current date/time at real-time speed
+  simTimeMs: Date.now(),
+  live: true,
   showOrbits: prefs.showOrbits,
   showLabels: prefs.showLabels,
   showMoons: prefs.showMoons,
@@ -161,22 +165,32 @@ export const observatory = {
     set({ sheetExpanded: v })
   },
   togglePaused() {
-    set({ paused: !state.paused })
+    // Pausing freezes the date, so it leaves live mode
+    set({ paused: !state.paused, live: false })
   },
   setPaused(v: boolean) {
-    set({ paused: v })
+    set({ paused: v, ...(v ? { live: false } : {}) })
   },
   setTimeScale(id: TimeScaleId) {
-    set({ timeScale: id })
+    // Choosing a speed leaves live mode (the date continues from where it was)
+    set({ timeScale: id, live: false })
+  },
+  /** Jump to the device's current real date/time and follow the real clock (1 sec per sec). */
+  goLive() {
+    set({ live: true, paused: false, simTimeMs: Date.now(), settingsOpen: false })
   },
   advanceSim(deltaMs: number) {
+    if (state.live) {
+      set({ simTimeMs: Date.now() })
+      return
+    }
     if (state.paused || deltaMs === 0) return
     const scale = TIME_SCALES.find((t) => t.id === state.timeScale)!
     const days = (deltaMs / 1000) * scale.daysPerSec
     set({ simTimeMs: state.simTimeMs + days * 86_400_000 })
   },
   resetToToday() {
-    set({ simTimeMs: todayDate().getTime(), settingsOpen: false })
+    observatory.goLive()
   },
   toggleOrbits() {
     set({ showOrbits: !state.showOrbits })
@@ -238,6 +252,29 @@ export function useObservatory() {
 
 export function useObservatoryActions() {
   return observatory
+}
+
+/** Date and clock time in the device's local zone, e.g. "Dec 10, 2026, 11:42:07 AM". */
+export function formatSimDateTime(ms: number): string {
+  return new Date(ms).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+  })
+}
+
+/** Short form for tight spaces, e.g. "Dec 10, 11:42:07 AM". */
+export function formatSimDateTimeShort(ms: number): string {
+  return new Date(ms).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    second: '2-digit',
+  })
 }
 
 export function formatSimDate(ms: number): string {

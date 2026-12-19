@@ -1,7 +1,13 @@
-import { TIME_SCALES, useObservatory, observatory, formatSimDate } from '../../store/useObservatory'
+import {
+  TIME_SCALES,
+  useObservatory,
+  observatory,
+  formatSimDate,
+  formatSimDateTime,
+} from '../../store/useObservatory'
 
 export function TimeBar() {
-  const { paused, timeScale, simTimeMs } = useObservatory()
+  const { paused, timeScale, simTimeMs, live } = useObservatory()
   const scaleLabel = TIME_SCALES.find((t) => t.id === timeScale)?.label ?? ''
 
   return (
@@ -18,16 +24,34 @@ export function TimeBar() {
 
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2 px-0.5">
-            <span className="truncate text-[12px] font-medium text-white/80">
-              {formatSimDate(simTimeMs)}
+            <span className="truncate text-[12px] font-medium tabular-nums text-white/80">
+              {live ? formatSimDateTime(simTimeMs) : formatSimDate(simTimeMs)}
             </span>
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wider text-white/40">
-              {paused ? 'Paused' : `${scaleLabel} / sec`}
+            <span
+              className={`shrink-0 text-[10px] font-semibold uppercase tracking-wider ${
+                live ? 'text-accent' : 'text-white/40'
+              }`}
+            >
+              {live ? 'Live · real time' : paused ? 'Paused' : `${scaleLabel} / sec`}
             </span>
           </div>
           <div className="chip-scroll no-scrollbar mt-1.5 gap-1.5">
+            <button
+              type="button"
+              aria-label="Live: show the planets where they are right now"
+              aria-pressed={live}
+              onClick={() => observatory.goLive()}
+              className={`flex min-h-9 items-center gap-1.5 rounded-full border px-3 whitespace-nowrap transition active:scale-95 ${
+                live
+                  ? 'border-accent/70 bg-accent/15 text-white shadow-[0_0_12px_rgba(255,90,31,0.45)]'
+                  : 'border-white/10 bg-white/8 text-white/75'
+              }`}
+            >
+              <span className={live ? 'live-dot' : 'live-dot live-dot-off'} aria-hidden="true" />
+              <span className="font-display text-[15px] leading-none tracking-[0.08em]">Live</span>
+            </button>
             {TIME_SCALES.map((t) => {
-              const active = timeScale === t.id
+              const active = !live && timeScale === t.id
               return (
                 <button
                   key={t.id}

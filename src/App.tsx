@@ -33,7 +33,7 @@ export default function App() {
             <div className="pointer-events-auto">
               <BottomSheet />
             </div>
-            <div className="pointer-events-auto px-3 pb-1">
+            <div data-ui-panel="" className="pointer-events-auto px-3 pb-1">
               <TimeBar />
             </div>
           </div>

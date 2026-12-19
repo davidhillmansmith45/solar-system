@@ -1,17 +1,67 @@
 import { BODY_BY_ID, KIND_LABEL, getMoonsOf } from '../../data/bodies'
+import { useEffect, useState } from 'react'
 import { useObservatory, observatory } from '../../store/useObservatory'
+import { distanceFromEarthMiles, formatMiles } from '../../lib/earthDistance'
+
+const DISTANCE_LABEL = 'DISTANCE FROM EARTH'
+const HERE = 'You are here'
+/** How often the distance readout refreshes, so it stays readable while time runs fast. */
+const DISTANCE_REFRESH_MS = 500
+
+/** Distance from Earth, refreshed on a throttle rather than every animation frame. */
+function useEarthDistanceText(bodyId: string): string {
+  const compute = () =>
+    bodyId === 'earth' ? HERE : formatMiles(distanceFromEarthMiles(BODY_BY_ID[bodyId], observatory.get().simTimeMs))
+  const [text, setText] = useState(compute)
+  const [prevBodyId, setPrevBodyId] = useState(bodyId)
+  if (prevBodyId !== bodyId) {
+    // Selection changed: refresh immediately instead of waiting for the next tick.
+    setPrevBodyId(bodyId)
+    setText(compute())
+  }
+  useEffect(() => {
+    const id = window.setInterval(
+      () =>
+        setText(
+          bodyId === 'earth' ? HERE : formatMiles(distanceFromEarthMiles(BODY_BY_ID[bodyId], observatory.get().simTimeMs)),
+        ),
+      DISTANCE_REFRESH_MS,
+    )
+    return () => window.clearInterval(id)
+  }, [bodyId])
+  return text
+}
 
 export function BottomSheet() {
   const { selectedId, sheetExpanded } = useObservatory()
-  if (!selectedId) return null
-  const body = BODY_BY_ID[selectedId]
+  const body = selectedId ? BODY_BY_ID[selectedId] : undefined
+  const earthDistance = useEarthDistanceText(body?.id ?? 'earth')
   if (!body) return null
+
+  const distanceIdx = body.stats.findIndex((st) => st.label === 'Distance')
+  const distanceStat = { label: DISTANCE_LABEL, value: earthDistance }
+  // Replace the static "Distance" card; bodies without one (Sun, Halley) get the card added first.
+  const displayStats =
+    distanceIdx >= 0
+      ? body.stats.map((st, i) => (i === distanceIdx ? distanceStat : st))
+      : [distanceStat, ...body.stats]
+
+  let subtitleDistance: string | null = null
+  let subtitleSecond: string | undefined = body.stats[1]?.value
+  if (distanceIdx === 0) {
+    subtitleDistance = body.id === 'earth' ? HERE : `${earthDistance} from Earth`
+  } else if (distanceIdx < 0 && body.kind === 'star') {
+    // Sun's subtitle is "G2V dwarf · 1.39 million km": lead with the Earth distance instead.
+    subtitleDistance = `${earthDistance} from Earth`
+    subtitleSecond = body.stats[1]?.value
+  }
 
   const moons = getMoonsOf(body.id)
   const peek = !sheetExpanded
 
   return (
     <div
+      data-ui-panel=""
       className={`glass safe-x overflow-hidden rounded-t-3xl border-b-0 transition-[max-height] duration-300 ease-out ${
         peek ? 'max-h-[7.5rem]' : 'max-h-[52vh]'
       }`}
@@ -41,12 +91,12 @@ export function BottomSheet() {
         <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
           {KIND_LABEL[body.kind]}
         </p>
-        <h2 className="font-display pr-10 text-[1.85rem] font-medium leading-tight text-white">
+        <h2 className="font-display pr-10 text-[2.25rem] leading-[0.95] text-white">
           {body.name}
         </h2>
         <p className="mt-0.5 text-[12px] text-white/45">
-          {body.stats[0]?.value}
-          {body.stats[1] ? ` · ${body.stats[1].value}` : ''}
+          {subtitleDistance ?? body.stats[0]?.value}
+          {subtitleSecond ? ` · ${subtitleSecond}` : ''}
         </p>
 
         {!peek && (
@@ -54,9 +104,9 @@ export function BottomSheet() {
             <p className="text-[14px] leading-relaxed text-white/70">{body.description}</p>
 
             <div className="mt-4 grid grid-cols-2 gap-2">
-              {body.stats.map((stat) => (
+              {displayStats.map((stat) => (
                 <div
-                  key={`${stat.label}-${stat.value}`}
+                  key={stat.label}
                   className="rounded-xl border border-white/8 bg-white/[0.04] px-3 py-2.5"
                 >
                   <p className="text-[10px] font-medium uppercase tracking-wider text-white/35">
