@@ -62,7 +62,7 @@ export function BottomSheet() {
   return (
     <div
       data-ui-panel=""
-      className={`glass safe-x overflow-hidden rounded-t-3xl border-b-0 transition-[max-height] duration-300 ease-out ${
+      className={`detail-sheet glass safe-x overflow-hidden rounded-t-3xl border-b-0 transition-[max-height] duration-300 ease-out ${
         peek ? 'max-h-[7.5rem]' : 'max-h-[52vh]'
       }`}
       style={{ paddingBottom: 'max(0.25rem, env(safe-area-inset-bottom))' }}
@@ -76,7 +76,7 @@ export function BottomSheet() {
         <span className="mb-2 h-1 w-10 rounded-full bg-white/25" />
       </button>
 
-      <div className="relative px-4 pb-3">
+      <div className="detail-sheet-body relative px-4 pb-3">
         <button
           type="button"
           aria-label="Close"
@@ -100,7 +100,7 @@ export function BottomSheet() {
         </p>
 
         {!peek && (
-          <div className="mt-3 max-h-[36vh] overflow-y-auto overscroll-contain pb-2">
+          <div className="detail-sheet-scroll mt-3 max-h-[36vh] overflow-y-auto overscroll-contain pb-2">
             <p className="text-[14px] leading-relaxed text-white/70">{body.description}</p>
 
             <div className="mt-4 grid grid-cols-2 gap-2">

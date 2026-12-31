@@ -2,6 +2,7 @@ import { useRef, useEffect } from 'react'
 import { useThree, useFrame } from '@react-three/fiber'
 import { OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
+import { OVERVIEW_FOCUS_ID } from '../../store/useObservatory'
 
 interface Props {
   selectedId: string | null
@@ -31,6 +32,17 @@ export function CameraRig({ selectedId, focusRequest, getPosition, compact }: Pr
   useEffect(() => {
     if (!focusRequest || focusRequest.token === lastToken.current) return
     lastToken.current = focusRequest.token
+    if (focusRequest.id === OVERVIEW_FOCUS_ID) {
+      // Back to the default overview camera (see SceneCanvas initial camera).
+      desiredTarget.current.set(0, 0, 0)
+      toTarget.current.set(0, 0, 0)
+      toPos.current.set(28, 18, 42)
+      fromPos.current.copy(camera.position)
+      fromTarget.current.copy(target.current)
+      animStart.current = performance.now()
+      animating.current = true
+      return
+    }
     const pos = getPosition(focusRequest.id)
     const aim = pos?.clone() ?? new THREE.Vector3(0, 0, 0)
 
