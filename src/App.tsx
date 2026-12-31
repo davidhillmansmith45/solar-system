@@ -8,12 +8,14 @@ import { TimeBar } from './components/ui/TimeBar'
 import { SettingsPanel } from './components/ui/SettingsPanel'
 import { FirstRunTip } from './components/ui/FirstRunTip'
 import { TourBanner } from './components/ui/TourBanner'
+import { BackButtonHandler } from './components/BackButtonHandler'
 
 export default function App() {
-  const { entered } = useObservatory()
+  const { entered, tourActive } = useObservatory()
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#050508]">
+      <BackButtonHandler />
       <SceneCanvas />
 
       {!entered && <IntroSplash />}
@@ -26,7 +28,11 @@ export default function App() {
           <FirstRunTip />
 
           {/* Bottom chrome: chips → sheet → time bar */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 safe-bottom">
+          <div
+            className={`bottom-chrome pointer-events-none absolute inset-x-0 bottom-0 z-30 flex flex-col gap-2 safe-bottom ${
+              tourActive ? 'bottom-chrome-tour' : ''
+            }`}
+          >
             <div className="pointer-events-auto">
               <WorldChips />
             </div>

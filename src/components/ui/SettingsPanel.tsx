@@ -5,8 +5,8 @@ export function SettingsPanel() {
   if (!s.settingsOpen) return null
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-0 z-40 safe-top safe-x pt-[4.5rem]">
-      <div data-ui-panel="" className="pointer-events-auto ml-auto w-full max-w-[280px] animate-fade-in">
+    <div className="below-header pointer-events-none absolute inset-x-0 top-0 z-40 safe-x">
+      <div data-ui-panel="" className="settings-panel pointer-events-auto ml-auto w-full max-w-[280px] animate-fade-in">
         <div className="glass rounded-2xl p-3 shadow-2xl">
           <p className="mb-2 px-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/40">
             Display
